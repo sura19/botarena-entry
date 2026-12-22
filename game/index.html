@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<meta name="description" content="Two autonomous bots duel over 30 sealed-bid delivery orders. Watch live, replay from seed, round-robin leaderboard, compare bot versions, export/import duel logs.">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span class="logo-a">A</span><span class="logo-vs">vs</span><span class="logo-b">B</span></div>
+    <div>
+      <h1>BOTARENA</h1>
+      <p>Replayable duel arena</p>
+    </div>
+  </div>
+  <div class="seed-hash" id="seed-hash" title="Seed and duel-log hash of the duel on screen">SEED — · LOG #—</div>
+</header>
+<p class="rules-strip">
+  <strong>Rules:</strong> 30 orders · 1–5 units · ceiling 8–28 pts · cost 3/unit · start 24 capacity · hidden integer bid or pass ·
+  valid only above cost, at/below ceiling, with capacity · <strong>lowest valid bid wins</strong> · equal bids → <strong>Seat A priority</strong> ·
+  winner earns bid − cost · same orders twice, seats swapped, capacity reset · higher total wins
+</p>
+<nav class="tabs" id="tabs" aria-label="BotArena screens">
+  <button data-screen="arena" class="tab">1 · Arena — live duel</button>
+  <button data-screen="replay" class="tab">2 · Replay from seed</button>
+  <button data-screen="leaderboard" class="tab">3 · Leaderboard</button>
+  <button data-screen="compare" class="tab">4 · Compare versions</button>
+  <button data-screen="developer" class="tab">5 · Developer</button>
+</nav>
+<main id="app"></main>
+<footer class="foot">
+  Bot interface: <code>bidForOrder(state) → integer | 'pass'</code> · state: orderSize, ceiling, cost, capacityLeft, ordersLeft, seat, random01 · JSON export/import: Developer screen
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
